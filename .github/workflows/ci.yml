@@ -40,4 +40,4 @@ jobs:
         run: |
           node scripts/run_cases_js.js > js.json
           python3 scripts/latex_for_x.py cases > py.json
-          cmp js.json py.json && echo "identical"
+          python3 -c "import json,sys; a=json.load(open('js.json')); b=json.load(open('py.json')); sys.exit(0 if a==b else 1)" && echo "identical"
