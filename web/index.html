@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090b">
+  <meta name="description" content="Unofficial companion app: turn LaTeX in a post into Unicode text or a crisp PNG for the X mobile app. Works offline; everything stays on your device.">
+  <meta name="color-scheme" content="dark light">
+  <title>LaTeX for X (unofficial)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="40" height="40" class="logo">
+      <div>
+        <h1>LaTeX for X</h1>
+        <p class="tag">Unofficial companion · not affiliated with X</p>
+      </div>
+    </div>
+    <button id="installBtn" class="btn ghost small" type="button" hidden>Install</button>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="inLabel">
+      <div class="row between">
+        <label id="inLabel" for="input">Your post, with LaTeX</label>
+        <div class="row gap">
+          <button id="exampleBtn" class="btn ghost small" type="button">Example</button>
+          <button id="clearBtn" class="btn ghost small" type="button">Clear</button>
+        </div>
+      </div>
+      <textarea id="input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"
+        placeholder="Paste a post, e.g. For $x \in \mathbb{R}$, $r_1^2 \le 1$."></textarea>
+      <p class="hint">Math can be written as <code>$…$</code>, <code>$$…$$</code>, <code>\(…\)</code>, <code>\[…\]</code>, or as bare commands like <code>\alpha</code>. Dollar amounts such as $5 and $10 are left alone.</p>
+    </section>
+
+    <section class="card" aria-labelledby="outLabel">
+      <div class="row between">
+        <h2 id="outLabel">Unicode text</h2>
+        <p id="count" class="count" aria-live="polite">0 / 280</p>
+      </div>
+      <div id="output" class="output" tabindex="0" aria-label="Converted Unicode text"></div>
+      <p id="countNote" class="hint">Weighted count using X's documented rules (twitter-text v3): most characters count 1, many symbols such as ∈ ℝ ₁ ∑ count 2, emoji count 2, links count 23. Standard posts allow 280; Premium allows more. Treat it as a close estimate and check the composer.</p>
+      <div class="actions">
+        <button id="copyBtn" class="btn primary" type="button">Copy text</button>
+        <a id="openX" class="btn secondary" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">Open in X</a>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="notesCard" class="card" aria-labelledby="notesLabel" hidden>
+      <h2 id="notesLabel">Plain text limits</h2>
+      <ul id="notes" class="notes"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="imgLabel">
+      <div class="row between">
+        <h2 id="imgLabel">Image version</h2>
+        <div class="seg" role="radiogroup" aria-label="Image theme">
+          <button id="themeDark" class="segbtn" type="button" role="radio" aria-checked="true">Dark</button>
+          <button id="themeLight" class="segbtn" type="button" role="radio" aria-checked="false">Light</button>
+        </div>
+      </div>
+      <p class="hint">Typeset with KaTeX, for fractions, matrices and anything plain text can't show well.</p>
+      <div id="previewWrap" class="preview-wrap">
+        <img id="preview" alt="Preview of the typeset post" hidden>
+        <p id="previewEmpty" class="hint">Type or paste a post to see the image.</p>
+      </div>
+      <div class="actions">
+        <button id="downloadBtn" class="btn primary" type="button">Save PNG</button>
+        <button id="shareBtn" class="btn secondary" type="button">Share PNG</button>
+      </div>
+      <p id="imgStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card about" aria-labelledby="aboutLabel">
+      <h2 id="aboutLabel">About</h2>
+      <p>This is an unofficial, open-source companion. It is not made or endorsed by X. X does not let other apps add buttons to its composer, so you copy the text or share the image into X yourself.</p>
+      <p>Everything runs on your device. No accounts, no analytics, no network requests after the app is cached.</p>
+      <p><a href="https://github.com/BenFrohman/latex-for-x" rel="noopener">Source on GitHub</a> · MIT license · Typesetting by KaTeX (MIT) · Counting rules from twitter-text (Apache-2.0)</p>
+    </section>
+  </main>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/twitter-text-3.1.0.bundle.js"></script>
+  <script src="symbols.js"></script>
+  <script src="converter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

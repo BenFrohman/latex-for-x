@@ -1,0 +1,385 @@
+{
+ "_comment": "Shared conversion test cases. Run by tests/test_latex_for_x.py against BOTH scripts/latex_for_x.py (Python CLI) and shared/converter.js (browser converter, via Node). 'expected' is the exact converted text. Count fields, when present, are the exact number of notes of that type.",
+ "cases": [
+  {
+   "id": "basic-membership",
+   "input": "For $x \\in \\mathbb{R}$, $r_1^2 + r_2^2 = 1$.",
+   "expected": "For x ∈ ℝ, r₁² + r₂² = 1.",
+   "linearized": 0,
+   "flagged": 0,
+   "malformed": 0
+  },
+  {
+   "id": "paren-delimiters",
+   "input": "\\(a \\leq b\\) and \\[E=mc^2\\]",
+   "expected": "a ≤ b and E=mc²",
+   "malformed": 0
+  },
+  {
+   "id": "bare-commands",
+   "input": "bare \\alpha and \\frac{1}{2} and \\mathbb{R}",
+   "expected": "bare α and 1/2 and ℝ",
+   "linearized": 1
+  },
+  {
+   "id": "bare-scripts",
+   "input": "Let \\sigma^2 and \\mu_0 be given.",
+   "expected": "Let σ² and μ₀ be given."
+  },
+  {
+   "id": "greek",
+   "input": "$\\alpha\\beta\\gamma\\Gamma\\Delta\\Omega\\varepsilon\\varphi\\vartheta$",
+   "expected": "αβγΓΔΩεφϑ"
+  },
+  {
+   "id": "operators",
+   "input": "$a \\times b \\cdot c \\pm d \\div e \\circ f$",
+   "expected": "a × b ⋅ c ± d ÷ e ∘ f"
+  },
+  {
+   "id": "relations",
+   "input": "$a \\ne b \\approx c \\equiv d \\sim e \\propto f \\ll g \\gg h$",
+   "expected": "a ≠ b ≈ c ≡ d ∼ e ∝ f ≪ g ≫ h"
+  },
+  {
+   "id": "sets",
+   "input": "$A \\cup B \\cap C \\setminus D \\subseteq E \\supseteq F \\emptyset$",
+   "expected": "A ∪ B ∩ C ∖ D ⊆ E ⊇ F ∅"
+  },
+  {
+   "id": "logic",
+   "input": "$\\forall x \\exists y \\neg p \\wedge q \\vee r \\implies s \\iff t$",
+   "expected": "∀ x ∃ y ¬ p ∧ q ∨ r ⟹ s ⟺ t"
+  },
+  {
+   "id": "arrows",
+   "input": "$a \\to b \\leftarrow c \\leftrightarrow d \\mapsto e \\Rightarrow f$",
+   "expected": "a → b ← c ↔ d ↦ e ⇒ f"
+  },
+  {
+   "id": "bigops",
+   "input": "$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$",
+   "expected": "∑ᵢ₌₁ⁿ i = (n(n+1))/2",
+   "linearized": 1
+  },
+  {
+   "id": "integral",
+   "input": "$\\int_0^1 x^2 \\, dx$",
+   "expected": "∫₀¹ x²   dx"
+  },
+  {
+   "id": "limit",
+   "input": "$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$",
+   "expected": "lim_(x → 0) (sin x)/x = 1",
+   "linearized": 2
+  },
+  {
+   "id": "fraction-simple",
+   "input": "$\\frac{1}{2} + \\frac{a}{b}$",
+   "expected": "1/2 + a/b",
+   "linearized": 2
+  },
+  {
+   "id": "fraction-compound",
+   "input": "$\\frac{a+b}{c}$",
+   "expected": "(a+b)/c",
+   "linearized": 1
+  },
+  {
+   "id": "fraction-nested",
+   "input": "$\\frac{1}{1+\\frac{1}{x}}$",
+   "expected": "1/(1+1/x)",
+   "linearized": 2
+  },
+  {
+   "id": "sqrt",
+   "input": "$\\sqrt{2} + \\sqrt{x+1} + \\sqrt[3]{x+1} + \\sqrt[n]{y}$",
+   "expected": "√2 + √(x+1) + ∛(x+1) + ⁿ√y"
+  },
+  {
+   "id": "binomial",
+   "input": "$\\binom{n}{k}$",
+   "expected": "C(n, k)",
+   "linearized": 1
+  },
+  {
+   "id": "subscripts-multi",
+   "input": "$x_{ij} + a_{n+1} + x_0$",
+   "expected": "xᵢⱼ + aₙ₊₁ + x₀",
+   "linearized": 0
+  },
+  {
+   "id": "subscript-missing",
+   "input": "$y_b$",
+   "expected": "y_b",
+   "linearized": 1
+  },
+  {
+   "id": "superscript-missing",
+   "input": "$z^{q} + A^T$",
+   "expected": "z^q + A^T",
+   "linearized": 2
+  },
+  {
+   "id": "superscript-letters",
+   "input": "$e^{i\\pi} + x^{n}$",
+   "expected": "e^(iπ) + xⁿ",
+   "linearized": 1
+  },
+  {
+   "id": "negative-exponent",
+   "input": "$x^{-1}$",
+   "expected": "x⁻¹"
+  },
+  {
+   "id": "prime",
+   "input": "$f'(x) + f''(x)$",
+   "expected": "f′(x) + f′′(x)"
+  },
+  {
+   "id": "blackboard",
+   "input": "$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R} \\subset \\mathbb{C}$",
+   "expected": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ"
+  },
+  {
+   "id": "mathcal",
+   "input": "$\\mathcal{L}\\{f\\}$",
+   "expected": "ℒ{f}"
+  },
+  {
+   "id": "mathfrak",
+   "input": "$\\mathfrak{g} \\oplus \\mathfrak{C}$",
+   "expected": "𝔤 ⊕ ℭ"
+  },
+  {
+   "id": "mathbf",
+   "input": "$\\mathbf{v} \\cdot \\mathbf{R}$",
+   "expected": "𝐯 ⋅ 𝐑"
+  },
+  {
+   "id": "accents",
+   "input": "$\\hat{x} + \\bar{y} + \\tilde{z} + \\vec{v} + \\dot{q}$",
+   "expected": "x̂ + ȳ + z̃ + v⃗ + q̇"
+  },
+  {
+   "id": "accent-multi",
+   "input": "$\\hat{xy} + \\overline{AB}$",
+   "expected": "\\hat(xy) + A̅B̅",
+   "linearized": 1
+  },
+  {
+   "id": "left-right",
+   "input": "$\\left(\\frac{a}{b}\\right)$",
+   "expected": "(a/b)",
+   "linearized": 1
+  },
+  {
+   "id": "left-right-dot",
+   "input": "$\\left. x \\right|_{0}^{1}$",
+   "expected": " x |₀¹"
+  },
+  {
+   "id": "text-command",
+   "input": "$\\text{if } x > 0$",
+   "expected": "if  x > 0"
+  },
+  {
+   "id": "text-escapes",
+   "input": "$\\text{a \\& b \\% c}$",
+   "expected": "a & b % c"
+  },
+  {
+   "id": "not-equals",
+   "input": "$a \\not= b$, $x \\not\\in S$",
+   "expected": "a ≠ b, x ∉ S"
+  },
+  {
+   "id": "pmod",
+   "input": "$a \\equiv b \\pmod{n}$",
+   "expected": "a ≡ b (mod n)"
+  },
+  {
+   "id": "matrix-pmatrix",
+   "input": "$$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$$",
+   "expected": "(a   b\nc   d)",
+   "linearized": 1
+  },
+  {
+   "id": "matrix-bmatrix-bracket",
+   "input": "\\[ \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} \\]",
+   "expected": "[1   0\n0   1]",
+   "linearized": 1,
+   "malformed": 0
+  },
+  {
+   "id": "matrix-bare",
+   "input": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+   "expected": "(a   b\nc   d)",
+   "linearized": 1,
+   "flagged": 0
+  },
+  {
+   "id": "cases",
+   "input": "\\begin{cases} x & x>0 \\\\ -x & x \\le 0 \\end{cases}",
+   "expected": "{x    x>0\n−x   x ≤ 0",
+   "linearized": 1
+  },
+  {
+   "id": "aligned",
+   "input": "$\\begin{aligned} a &= b + c \\\\ &= d \\end{aligned}$",
+   "expected": "a   = b + c\n    = d",
+   "linearized": 1
+  },
+  {
+   "id": "unsupported-env",
+   "input": "$\\begin{tikzpicture}\\draw (0,0);\\end{tikzpicture}$",
+   "expected": "\\begin{tikzpicture}\\draw (0,0);\\end{tikzpicture}",
+   "flagged": 1
+  },
+  {
+   "id": "dollar-amounts",
+   "input": "Costs $5 and $10 today",
+   "expected": "Costs $5 and $10 today",
+   "malformed": 0
+  },
+  {
+   "id": "dollar-amount-then-math",
+   "input": "Price $5. $\\alpha$",
+   "expected": "Price $5. α"
+  },
+  {
+   "id": "dollar-amount-decimals",
+   "input": "It costs $4.99 or $5.99, maybe $1,000.",
+   "expected": "It costs $4.99 or $5.99, maybe $1,000."
+  },
+  {
+   "id": "math-then-dollar-amount",
+   "input": "$x^2$ costs $5",
+   "expected": "x² costs $5"
+  },
+  {
+   "id": "escaped-dollar",
+   "input": "Pay \\$5 for $x^2$",
+   "expected": "Pay $5 for x²"
+  },
+  {
+   "id": "dollar-followed-by-digit",
+   "input": "$x$5",
+   "expected": "$x$5"
+  },
+  {
+   "id": "spaced-dollars",
+   "input": "a $ b $ c",
+   "expected": "a $ b $ c"
+  },
+  {
+   "id": "unclosed-dollar",
+   "input": "$x + y",
+   "expected": "$x + y"
+  },
+  {
+   "id": "literal-dollar-math",
+   "input": "$5$",
+   "expected": "5"
+  },
+  {
+   "id": "html-injection",
+   "input": "<script>alert(1)</script> $\\alpha$ <img src=x onerror=alert(2)>",
+   "expected": "<script>alert(1)</script> α <img src=x onerror=alert(2)>"
+  },
+  {
+   "id": "html-in-math",
+   "input": "$\\text{<b>x</b>}$ & \"q\" 'a'",
+   "expected": "<b>x</b> & \"q\" 'a'"
+  },
+  {
+   "id": "unclosed-brace-frac",
+   "input": "\\frac{a}{b",
+   "expected": "a/b",
+   "malformed": 1
+  },
+  {
+   "id": "unclosed-brace-script",
+   "input": "$x^{2$",
+   "expected": "x^{2",
+   "malformed": 1
+  },
+  {
+   "id": "stray-brace",
+   "input": "$a} b$",
+   "expected": "a} b",
+   "malformed": 1
+  },
+  {
+   "id": "nested-braces",
+   "input": "${{{x}}}^{{{2}}}$",
+   "expected": "x²"
+  },
+  {
+   "id": "windows-path",
+   "input": "C:\\Users path and \\n newline",
+   "expected": "C:\\Users path and \\n newline",
+   "flagged": 0
+  },
+  {
+   "id": "unsupported-bare",
+   "input": "a \\foo{b} c $d \\unknown{e}$",
+   "expected": "a \\foo{b} c d \\unknown{e}",
+   "flagged": 2
+  },
+  {
+   "id": "escaped-percent",
+   "input": "100\\% sure",
+   "expected": "100% sure"
+  },
+  {
+   "id": "unmatched-bracket-delim",
+   "input": "\\[ x + y",
+   "expected": "\\[ x + y",
+   "malformed": 1
+  },
+  {
+   "id": "stray-end",
+   "input": "$x \\end{matrix}$",
+   "expected": "x \\end{matrix}",
+   "malformed": 1
+  },
+  {
+   "id": "unclosed-env",
+   "input": "$\\begin{pmatrix} a & b$",
+   "expected": "(a, b)",
+   "malformed": 1
+  },
+  {
+   "id": "overset",
+   "input": "$\\overset{!}{=}$",
+   "expected": "=^(!)"
+  },
+  {
+   "id": "infinity",
+   "input": "$\\lim_{n \\to \\infty} \\frac{1}{n} = 0$",
+   "expected": "lim_(n → ∞) 1/n = 0"
+  },
+  {
+   "id": "unicode-prose",
+   "input": "Déjà vu — 日本語 🙂 $x^2$",
+   "expected": "Déjà vu — 日本語 🙂 x²"
+  },
+  {
+   "id": "crlf",
+   "input": "line1\r\n$\\alpha$\r\n",
+   "expected": "line1\nα\n"
+  },
+  {
+   "id": "empty",
+   "input": "",
+   "expected": ""
+  },
+  {
+   "id": "choose-unsupported",
+   "input": "${a \\choose b}$",
+   "expected": "a \\choose b",
+   "flagged": 1
+  }
+ ]
+}

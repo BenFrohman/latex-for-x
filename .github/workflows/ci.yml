@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04  # ubuntu-latest has no Python 3.9 builds in setup-python
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compile
+        run: python3 -m py_compile scripts/latex_for_x.py scripts/sync_web_assets.py tests/test_latex_for_x.py && node --check shared/converter.js && node --check web/app.js && node --check web/sw.js
+      - name: Web copies of shared converter and tables are in sync
+        run: python3 scripts/sync_web_assets.py --check
+      - name: Unit tests (zero skips)
+        run: |
+          python3 -m unittest discover -s tests -v 2>&1 | tee unittest.log
+          if grep -q "skipped" unittest.log; then echo "skipped tests found"; exit 1; fi
+      - name: CLI example
+        run: |
+          python3 scripts/latex_for_x.py convert --text examples/post.txt
+          python3 scripts/latex_for_x.py convert examples/post.txt > /dev/null
+          python3 scripts/latex_for_x.py count "x ∈ ℝ 👾"
+      - name: Browser converter agrees with the Python CLI on shared cases
+        run: |
+          node scripts/run_cases_js.js > js.json
+          python3 scripts/latex_for_x.py cases > py.json
+          cmp js.json py.json && echo "identical"
