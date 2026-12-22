@@ -62,7 +62,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; co
   border-radius: 12px; border: 1px solid transparent; font: inherit; font-weight: 650; text-decoration: none;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.btn.small { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+.btn.small { min-height: 44px; padding: 6px 12px; font-size: 14px; }
 .btn.primary { background: linear-gradient(180deg, #3be09a, var(--emerald-strong)); color: var(--emerald-ink); }
 .btn.secondary { background: #0f1a16; color: var(--emerald); border-color: #2b5a46; }
 .btn.ghost { background: transparent; color: var(--muted); border-color: var(--line); }
@@ -74,7 +74,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; co
 .notes li.bad { border-left-color: #c792ff; }
 .notes code { display: inline-block; margin-right: 4px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.segbtn { min-height: 40px; padding: 6px 14px; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.segbtn { min-height: 44px; padding: 6px 14px; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
 .segbtn[aria-checked="true"] { background: #123024; color: var(--emerald); }
 .preview-wrap { margin-top: 10px; border-radius: 12px; border: 1px dashed #2a3a34; padding: 8px; display: flex; justify-content: center; }
 .preview-wrap img { max-width: 100%; height: auto; border-radius: 8px; }
